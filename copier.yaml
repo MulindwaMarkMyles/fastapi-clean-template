@@ -1,0 +1,35 @@
+_subdirectory: template
+_answers_file: .copier-answers.yml
+_exclude:
+  - .DS_Store
+  - __pycache__
+  - "*.pyc"
+  - .venv
+  - .mypy_cache
+  - .ruff_cache
+  - .import_linter_cache
+
+project_name:
+  type: str
+  help: Human-readable project name
+  placeholder: "Billing Service"
+
+project_slug:
+  type: str
+  help: Kebab-case name for pyproject.toml & repo
+  default: "{{ project_name | lower | replace(' ', '-') | replace('_', '-') }}"
+
+package_name:
+  type: str
+  help: Snake_case Python package name under src/
+  default: "{{ project_slug | replace('-', '_') }}"
+
+description:
+  type: str
+  help: Short project description
+  default: "Clean Architecture FastAPI service"
+
+python_version:
+  type: str
+  choices: ["3.12", "3.13"]
+  default: "3.12"
